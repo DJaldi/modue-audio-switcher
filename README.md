@@ -1,22 +1,24 @@
-# Audio-Wechsel for Modue
+# Audio Switcher for Modue
 
 **English** · [Deutsch](README.de.md)
 
 Switch between headphones, speakers and other audio outputs with one press of a Modue Click button. Both LEDs show the color of the active output.
 
-**[Download version 2.7.6 (.tgz)](releases/audio-wechsel-2.7.6.tgz?raw=true)**
+**[Download version 2.7.7 (.tgz)](releases/audio-switcher-2.7.7.tgz?raw=true)**
 
 ## Install or update
 
+**Upgrading from Audio-Wechsel** — Starting with version 2.7.7, the plugin is called **Audio Switcher**. The plugin ID remains `audio-wechsel`. Import the new file as an update and keep the existing plugin installed.
+
 1. Download the TGZ file linked above and leave it compressed.
 2. In Modue, open **Settings → Plugins** and import the file as a private plugin.
-3. If you’re updating Audio-Wechsel, confirm **Replace** when prompted.
+3. If you’re updating Audio Switcher, confirm **Replace** when prompted.
 
 ## Set up your Click button
 
-Version 2.7.6 follows the Modue app language (English, German, French, Polish or Japanese). Other languages default to English. Device names come from your operating system.
+Version 2.7.7 follows the Modue app language (English, German, French, Polish or Japanese). Other languages default to English. Device names come from your operating system.
 
-1. Select a Click button and assign **Audio-Wechsel with both LEDs**.
+1. Select a Click button and assign **Audio Switcher with both LEDs**.
 2. Open **Press → Edit audio outputs**. Select your first two playback devices under **Output 1** and **Output 2**.
 3. To add more devices, choose **＋ Select device** in the next free row. You can configure up to 16 outputs. Use **❌ Remove** to remove an additional device.
 4. Open **LEDs → Output • left** or **Output • right**. Choose a color for each numbered output. Changing the color on either side updates both LEDs.

@@ -1,29 +1,34 @@
 "use strict";
 module.exports=function(configuration,storage){
- const names={clearColor:"Farbe entfernen",tableSet:"Audio-Wechsel mit beiden LEDs",tableKey:"Audioausgänge bearbeiten",tableLeft:"Ausgabe • links",tableRight:"Ausgabe • rechts",toggleOutput:"Nächster Audioausgang",outputLed:"Ausgabe • links",outputRight:"Ausgabe • rechts"};
- const english={clearColor:"Clear color",tableSet:"Audio-Wechsel with both LEDs",tableKey:"Edit audio outputs",tableLeft:"Output • left",tableRight:"Output • right",toggleOutput:"Next audio output",outputLed:"Output • left",outputRight:"Output • right"};
+ const names={clearColor:"Farbe entfernen",tableSet:"Audio Switcher mit beiden LEDs",tableKey:"Audioausgänge bearbeiten",tableLeft:"Ausgabe • links",tableRight:"Ausgabe • rechts",toggleOutput:"Nächster Audioausgang",outputLed:"Ausgabe • links",outputRight:"Ausgabe • rechts"};
+ const english={clearColor:"Clear color",tableSet:"Audio Switcher with both LEDs",tableKey:"Edit audio outputs",tableLeft:"Output • left",tableRight:"Output • right",toggleOutput:"Next audio output",outputLed:"Output • left",outputRight:"Output • right"};
  Object.assign(names,{empty:"Kein Gerät ausgewählt",remove:"❌ Entfernen",add:"＋ Gerät auswählen",offline:"Gerät getrennt"});
  Object.assign(english,{empty:"No device selected",remove:"❌ Remove",add:"＋ Select device",offline:"Device disconnected"});
  const translations={en:english,de:names,
    fr:{
-     clearColor:"Effacer la couleur",tableSet:"Audio-Wechsel avec les deux LED",
+     clearColor:"Effacer la couleur",tableSet:"Audio Switcher avec les deux LED",
      tableKey:"Modifier les sorties audio",toggleOutput:"Sortie audio suivante",
      tableLeft:"Sortie • gauche",tableRight:"Sortie • droite",
      empty:"Aucun appareil sélectionné",remove:"❌ Retirer",add:"＋ Choisir un appareil",offline:"Appareil déconnecté"
    },
    pl:{
-     clearColor:"Usuń kolor",tableSet:"Audio-Wechsel z obiema diodami LED",
+     clearColor:"Usuń kolor",tableSet:"Audio Switcher z obiema diodami LED",
      tableKey:"Edytuj wyjścia audio",toggleOutput:"Następne wyjście audio",
      tableLeft:"Wyjście • lewa dioda",tableRight:"Wyjście • prawa dioda",
      empty:"Nie wybrano urządzenia",remove:"❌ Usuń",add:"＋ Wybierz urządzenie",offline:"Urządzenie odłączone"
    },
    ja:{
-     clearColor:"色を解除",tableSet:"Audio-Wechsel（左右のLED）",
+     clearColor:"色を解除",tableSet:"Audio Switcher（左右のLED）",
      tableKey:"オーディオ出力を編集",toggleOutput:"次のオーディオ出力",
      tableLeft:"出力 • 左",tableRight:"出力 • 右",
      empty:"デバイス未選択",remove:"❌ 削除",add:"＋ デバイスを選択",offline:"デバイス未接続"
    }
  };
+ translations.en.switchHint="Press to cycle through the selected outputs. Both LEDs show the active output’s color.";
+ translations.de.switchHint="Jeder Tastendruck wechselt zum nächsten gewählten Ausgang. Beide LEDs zeigen die Farbe des aktiven Ausgangs.";
+ translations.fr.switchHint="Chaque pression passe à la sortie sélectionnée suivante. Les deux LED indiquent la couleur de la sortie active.";
+ translations.pl.switchHint="Każde naciśnięcie przełącza na kolejne wybrane wyjście. Obie diody LED pokazują kolor aktywnego wyjścia.";
+ translations.ja.switchHint="ボタンを押すたびに、選択した出力が順番に切り替わります。左右のLEDは使用中の出力の色で点灯します。";
  function locale(){
    const raw=String(configuration.getLanguage?.()||"en").trim().toLowerCase();
    const base=raw.split(/[-_]/)[0];
@@ -177,7 +182,7 @@ module.exports=function(configuration,storage){
    }
    for(let i=1;i<=count;i++){
      const k=field("device",i),c=field("color",i);
-     key.addDropdown({key:k,name:k,defaultValue:"none",refreshSourceSeconds:3,source:async x=>choices(x,k,i),...visibility("device",i)});
+     key.addDropdown({key:k,name:k,...(i===1?{description:"switchHint"}:{}),defaultValue:"none",refreshSourceSeconds:3,source:async x=>choices(x,k,i),...visibility("device",i)});
      for(const lamp of leds){
        lamp.addSegmented({key:c,name:c,defaultValue:i===1?"#0000FF":i===2?"#00FF00":"#000000",...visibility("color",i)},palette.map(option=>({...option})));
      }

@@ -1,9 +1,9 @@
 {
   "name": "audio-wechsel",
-  "version": "2.7.6",
-  "displayName": "Audio-Wechsel",
-  "description": "Audioausgänge wechseln mit synchronen LEDs / Switch audio outputs with synchronized LEDs",
-  "author": "Audio-Wechsel",
+  "version": "2.7.7",
+  "displayName": "Audio Switcher",
+  "description": "Switch between audio outputs with one press. Both LEDs show the active output’s color.",
+  "author": "Audio Switcher",
   "main": "dist/index.js",
   "type": "commonjs",
   "files": [

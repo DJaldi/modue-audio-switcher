@@ -14,6 +14,8 @@ Switch between headphones, speakers and other audio outputs with one press of a 
 2. In Modue, open **Settings → Plugins** and import the file as a private plugin.
 3. If you’re updating Audio Switcher, confirm **Replace** when prompted.
 
+If you still see “Audio-Wechsel” or `switchHint` after updating, quit Modue from the system tray and reopen it.
+
 ## Set up your Click button
 
 Version 2.7.7 follows the Modue app language (English, German, French, Polish or Japanese). Other languages default to English. Device names come from your operating system.
@@ -33,11 +35,15 @@ The default colors are blue for output 1 and green for output 2. Additional outp
 
 ## Compatibility and permissions
 
-| Platform | Test results for 2.7.4 |
+| Platform | Test results for 2.7.7 |
 | --- | --- |
-| Windows | Switching and both LEDs verified on a physical Click module |
+| Windows | User reported success with 2.7.7. Switching in both directions and both LEDs verified with 2.7.4. |
 | Ubuntu | Switching and both LEDs verified in VirtualBox with USB passthrough |
 | macOS | Untested. This version has no dedicated macOS implementation. |
+
+On Ubuntu, the upgrade from 2.7.4 to 2.7.7 preserved the button 5 assignment and both devices across a restart. One press switched to the Astro A50 (both LEDs green). The next switched back to internal audio (both LEDs blue).
+
+German and English were checked in Modue. Automated tests covered all five languages and the fallback to English.
 
 The plugin uses system control to change the default playback device. On Linux, allow Modue to start external programs so the plugin can read PipeWire devices with `/usr/bin/pw-dump` and switch outputs with `/usr/bin/wpctl`.
 

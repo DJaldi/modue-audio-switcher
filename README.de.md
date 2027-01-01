@@ -14,6 +14,8 @@ Wechsle mit einem Tastendruck am Modue Click zwischen Kopfhörern, Lautsprechern
 2. Öffne in Modue **Einstellungen → Plugins** und importiere die Datei als privates Plugin.
 3. Wenn du Audio Switcher aktualisierst, bestätige **Ersetzen**, sobald Modue danach fragt.
 
+Falls nach dem Update noch „Audio-Wechsel“ oder `switchHint` erscheint, beende Modue vollständig über das Symbol im Infobereich und starte die App neu.
+
 ## Click-Taste einrichten
 
 Version 2.7.7 übernimmt die Sprache der Modue-App (Deutsch, Englisch, Französisch, Polnisch oder Japanisch). Bei anderen Sprachen wird Englisch verwendet. Die Gerätenamen kommen vom Betriebssystem.
@@ -33,11 +35,15 @@ Für Ausgang 1 ist Blau voreingestellt, für Ausgang 2 Grün. Bei weiteren Ausg�
 
 ## Kompatibilität und Berechtigungen
 
-| Plattform | Testergebnis für 2.7.4 |
+| Plattform | Testergebnis für 2.7.7 |
 | --- | --- |
-| Windows | Umschalten und beide LEDs am Click-Modul erfolgreich getestet |
+| Windows | Positive Rückmeldung zu 2.7.7. Wechsel in beide Richtungen und beide LEDs mit 2.7.4 geprüft. |
 | Ubuntu | Umschalten und beide LEDs in VirtualBox mit USB-Durchreichung erfolgreich getestet |
 | macOS | Ungetestet. Diese Version enthält keine eigene macOS-Anbindung. |
+
+Beim Update von 2.7.4 auf 2.7.7 unter Ubuntu blieben die Belegung von Taste 5 und beide Geräte nach dem Neustart erhalten. Ein Tastendruck wechselte zum Astro A50 (beide LEDs grün), ein weiterer zurück zum internen Audioausgang (beide LEDs blau).
+
+Deutsch und Englisch wurden direkt in Modue geprüft. Automatisierte Tests deckten alle fünf Sprachen und den Rückfall auf Englisch ab.
 
 Audio Switcher benötigt die Systemsteuerung, um das Standard-Wiedergabegerät zu ändern. Erlaube Modue unter Linux außerdem **Andere Programme starten**. Das Plugin liest die PipeWire-Geräte mit `/usr/bin/pw-dump` aus und wechselt den Ausgang mit `/usr/bin/wpctl`.
 

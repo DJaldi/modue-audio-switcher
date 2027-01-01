@@ -1,8 +1,8 @@
 {
   "name": "audio-wechsel",
-  "version": "2.7.4",
+  "version": "2.7.5",
   "displayName": "Audio-Wechsel",
-  "description": "Audioausgänge der Reihe nach wechseln und beide LED-Farben je Gerät festlegen",
+  "description": "Audioausgänge wechseln mit synchronen LEDs / Switch audio outputs with synchronized LEDs",
   "author": "Audio-Wechsel",
   "main": "dist/index.js",
   "type": "commonjs",

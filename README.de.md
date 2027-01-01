@@ -4,7 +4,7 @@
 
 Wechsle mit einem Tastendruck am Modue Click zwischen Kopfhörern, Lautsprechern und weiteren Audioausgängen. Beide LEDs zeigen in derselben Farbe an, welcher Ausgang aktiv ist.
 
-**[Version 2.7.4 herunterladen (.tgz)](releases/audio-wechsel-2.7.4.tgz?raw=true)**
+**[Version 2.7.5 herunterladen (.tgz)](releases/audio-wechsel-2.7.5.tgz?raw=true)**
 
 ## Installation und Updates
 
@@ -13,6 +13,8 @@ Wechsle mit einem Tastendruck am Modue Click zwischen Kopfhörern, Lautsprechern
 3. Wenn du Audio-Wechsel aktualisierst, bestätige **Ersetzen**, sobald Modue danach fragt.
 
 ## Click-Taste einrichten
+
+Version 2.7.5 übernimmt die Sprache der Modue-App (Deutsch oder Englisch). Die Gerätenamen kommen vom Betriebssystem.
 
 1. Wähle eine Taste am Click-Modul und weise ihr das Bedien-Set **Audio-Wechsel mit beiden LEDs** zu.
 2. Öffne **Drücken → Audioausgänge bearbeiten**. Wähle unter **Ausgang 1** und **Ausgang 2** deine ersten beiden Wiedergabegeräte aus.

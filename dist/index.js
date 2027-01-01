@@ -1,6 +1,13 @@
 "use strict";
 module.exports=function(configuration,storage){
  const names={clearColor:"Farbe entfernen",tableSet:"Audio-Wechsel mit beiden LEDs",tableKey:"Audioausgänge bearbeiten",tableLeft:"Ausgabe • links",tableRight:"Ausgabe • rechts",toggleOutput:"Nächster Audioausgang",outputLed:"Ausgabe • links",outputRight:"Ausgabe • rechts"};
+ const english={clearColor:"Clear color",tableSet:"Audio-Wechsel with both LEDs",tableKey:"Edit audio outputs",tableLeft:"Output • left",tableRight:"Output • right",toggleOutput:"Next audio output",outputLed:"Output • left",outputRight:"Output • right"};
+ Object.assign(names,{empty:"Kein Gerät ausgewählt",remove:"❌ Entfernen",add:"＋ Gerät auswählen",offline:"Gerät getrennt"});
+ Object.assign(english,{empty:"No device selected",remove:"❌ Remove",add:"＋ Select device",offline:"Device disconnected"});
+ function tr(key){
+   const language=configuration.getLanguage?.()||"en";
+   return (/^de(?:[-_]|$)/i.test(language)?names:english)[key];
+ }
  const palette=[
    ["Rot","FF0000","FF2D46"],["Zinnoberrot","FF3800","FF3C2F"],
    ["Orange","FF8000","FF4800"],["Bernstein","FFB800","FFA318"],
@@ -15,10 +22,19 @@ module.exports=function(configuration,storage){
  const count=16;
  const field=(kind,i)=>kind+(i>2?"Slot":"")+i;
  for(let i=1;i<=count;i++){
+   english[field("device",i)]="Output "+i;
+   english[field("color",i)]="Color for output "+i;
    names[field("device",i)]="Ausgang "+i;
    names[field("color",i)]="Farbe für Ausgang "+i;
  }
- configuration.registerI18n({de:names,en:names});
+ const colors=["Red","Vermilion","Orange","Amber","Yellow","Lime","Green","Mint","Cyan","Azure","Blue","Violet","Magenta","Pink"];
+ colors.forEach((value,i)=>{
+   const key="ledColor"+i;
+   names[key]=palette[i].description;
+   english[key]=value;
+   palette[i].description=key;
+ });
+ configuration.registerI18n({de:names,en:english});
  function occupied(kind,i){
    const key=field(kind,i);
    const all=[{field:key,truthy:true},{field:key,ne:"none"}];
@@ -110,11 +126,11 @@ module.exports=function(configuration,storage){
    function choices(instance,k,i){
      const current=instance?.configuration?.[k];
      const has=!!current&&current!=="none";
-     const label=i<=2?"Kein Gerät ausgewählt":has?"❌ Entfernen":"＋ Gerät auswählen";
+     const label=tr(i<=2?"empty":has?"remove":"add");
      const values=[{value:"none",label}];
      if(instance?.speakers?.length)sync(instance.speakers);
      for(const d of devices)if(linux||d.available!==false)values.push({value:current===d.alias&&current?current:String(d.id),label:d.name||String(d.id)});
-     if(has&&!values.some(v=>v.value===current))values.push({value:current,label:"Gerät getrennt"});
+     if(has&&!values.some(v=>v.value===current))values.push({value:current,label:tr("offline")});
      return values;
    }
    for(let i=1;i<=count;i++){

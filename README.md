@@ -4,7 +4,7 @@
 
 Switch between headphones, speakers and other audio outputs with one press of a Modue Click button. Both LEDs show the color of the active output.
 
-**[Download version 2.7.4 (.tgz)](releases/audio-wechsel-2.7.4.tgz?raw=true)**
+**[Download version 2.7.5 (.tgz)](releases/audio-wechsel-2.7.5.tgz?raw=true)**
 
 ## Install or update
 
@@ -14,12 +14,12 @@ Switch between headphones, speakers and other audio outputs with one press of a 
 
 ## Set up your Click button
 
-The plugin labels are in German, even when Modue is set to English.
+Version 2.7.5 follows the Modue app language (English or German). Device names come from your operating system.
 
-1. Select a Click button and assign **Audio-Wechsel mit beiden LEDs** (audio switching with both LEDs).
-2. Open **Drücken → Audioausgänge bearbeiten** (press action). Select your first two playback devices under **Ausgang 1** and **Ausgang 2**.
-3. To add more devices, choose **＋ Gerät auswählen** in the next free row. You can configure up to 16 outputs. Use **❌ Entfernen** to remove an additional device.
-4. Open **LEDs → Ausgabe • links** or **Ausgabe • rechts**. Choose a color for each numbered output. Changing the color on either side updates both LEDs.
+1. Select a Click button and assign **Audio-Wechsel with both LEDs**.
+2. Open **Press → Edit audio outputs**. Select your first two playback devices under **Output 1** and **Output 2**.
+3. To add more devices, choose **＋ Select device** in the next free row. You can configure up to 16 outputs. Use **❌ Remove** to remove an additional device.
+4. Open **LEDs → Output • left** or **Output • right**. Choose a color for each numbered output. Changing the color on either side updates both LEDs.
 
 For example, set output 1 to speakers in turquoise and output 2 to headphones in orange. With the speakers active, press once to switch to headphones. Both LEDs turn orange. Press again to return to the speakers and turquoise LEDs.
 

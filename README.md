@@ -4,7 +4,7 @@
 
 Switch between headphones, speakers and other audio outputs with one press of a Modue Click button. Both LEDs show the color of the active output.
 
-**[Download version 2.7.5 (.tgz)](releases/audio-wechsel-2.7.5.tgz?raw=true)**
+**[Download version 2.7.6 (.tgz)](releases/audio-wechsel-2.7.6.tgz?raw=true)**
 
 ## Install or update
 
@@ -14,7 +14,7 @@ Switch between headphones, speakers and other audio outputs with one press of a 
 
 ## Set up your Click button
 
-Version 2.7.5 follows the Modue app language (English or German). Device names come from your operating system.
+Version 2.7.6 follows the Modue app language (English, German, French, Polish or Japanese). Other languages default to English. Device names come from your operating system.
 
 1. Select a Click button and assign **Audio-Wechsel with both LEDs**.
 2. Open **Press → Edit audio outputs**. Select your first two playback devices under **Output 1** and **Output 2**.

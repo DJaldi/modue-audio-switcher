@@ -1,6 +1,6 @@
 {
   "name": "audio-wechsel",
-  "version": "2.7.5",
+  "version": "2.7.6",
   "displayName": "Audio-Wechsel",
   "description": "Audioausgänge wechseln mit synchronen LEDs / Switch audio outputs with synchronized LEDs",
   "author": "Audio-Wechsel",

@@ -4,9 +4,33 @@ module.exports=function(configuration,storage){
  const english={clearColor:"Clear color",tableSet:"Audio-Wechsel with both LEDs",tableKey:"Edit audio outputs",tableLeft:"Output • left",tableRight:"Output • right",toggleOutput:"Next audio output",outputLed:"Output • left",outputRight:"Output • right"};
  Object.assign(names,{empty:"Kein Gerät ausgewählt",remove:"❌ Entfernen",add:"＋ Gerät auswählen",offline:"Gerät getrennt"});
  Object.assign(english,{empty:"No device selected",remove:"❌ Remove",add:"＋ Select device",offline:"Device disconnected"});
+ const translations={en:english,de:names,
+   fr:{
+     clearColor:"Effacer la couleur",tableSet:"Audio-Wechsel avec les deux LED",
+     tableKey:"Modifier les sorties audio",toggleOutput:"Sortie audio suivante",
+     tableLeft:"Sortie • gauche",tableRight:"Sortie • droite",
+     empty:"Aucun appareil sélectionné",remove:"❌ Retirer",add:"＋ Choisir un appareil",offline:"Appareil déconnecté"
+   },
+   pl:{
+     clearColor:"Usuń kolor",tableSet:"Audio-Wechsel z obiema diodami LED",
+     tableKey:"Edytuj wyjścia audio",toggleOutput:"Następne wyjście audio",
+     tableLeft:"Wyjście • lewa dioda",tableRight:"Wyjście • prawa dioda",
+     empty:"Nie wybrano urządzenia",remove:"❌ Usuń",add:"＋ Wybierz urządzenie",offline:"Urządzenie odłączone"
+   },
+   ja:{
+     clearColor:"色を解除",tableSet:"Audio-Wechsel（左右のLED）",
+     tableKey:"オーディオ出力を編集",toggleOutput:"次のオーディオ出力",
+     tableLeft:"出力 • 左",tableRight:"出力 • 右",
+     empty:"デバイス未選択",remove:"❌ 削除",add:"＋ デバイスを選択",offline:"デバイス未接続"
+   }
+ };
+ function locale(){
+   const raw=String(configuration.getLanguage?.()||"en").trim().toLowerCase();
+   const base=raw.split(/[-_]/)[0];
+   return {raw,base:Object.hasOwn(translations,base)?base:"en"};
+ }
  function tr(key){
-   const language=configuration.getLanguage?.()||"en";
-   return (/^de(?:[-_]|$)/i.test(language)?names:english)[key];
+   return translations[locale().base][key]??english[key];
  }
  const palette=[
    ["Rot","FF0000","FF2D46"],["Zinnoberrot","FF3800","FF3C2F"],
@@ -34,7 +58,25 @@ module.exports=function(configuration,storage){
    english[key]=value;
    palette[i].description=key;
  });
- configuration.registerI18n({de:names,en:english});
+ const formats={
+   fr:["Sortie ","Couleur de la sortie ",["Rouge","Vermillon","Orange","Ambre","Jaune","Vert citron","Vert","Menthe","Cyan","Azur","Bleu","Violet","Magenta","Rose"]],
+   pl:["Wyjście ","Kolor wyjścia ",["Czerwony","Cynobrowy","Pomarańczowy","Bursztynowy","Żółty","Limonkowy","Zielony","Miętowy","Cyjan","Lazurowy","Niebieski","Fioletowy","Magenta","Różowy"]],
+   ja:["出力 ","出力 ",["赤","朱色","オレンジ","アンバー","黄","ライム","緑","ミント","シアン","アジュールブルー","青","紫","マゼンタ","ピンク"]]
+ };
+ for(const [lang,[output,color,labels]] of Object.entries(formats)){
+   const t=translations[lang];
+   t.outputLed=t.tableLeft;
+   t.outputRight=t.tableRight;
+   for(let i=1;i<=count;i++){
+     t[field("device",i)]=output+i;
+     t[field("color",i)]=color+i+(lang==="ja"?" の色":"");
+   }
+   labels.forEach((value,i)=>{t["ledColor"+i]=value});
+ }
+ const {raw,base}=locale();
+ const dictionaries={...translations};
+ if(/^[a-z]{2,3}([-_][a-z0-9]+)*$/.test(raw)) dictionaries[raw]=translations[base];
+ configuration.registerI18n(dictionaries);
  function occupied(kind,i){
    const key=field(kind,i);
    const all=[{field:key,truthy:true},{field:key,ne:"none"}];

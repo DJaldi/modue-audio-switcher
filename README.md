@@ -4,7 +4,7 @@
 
 Switch between headphones, speakers and other audio outputs with one press of a Modue Click button. Both LEDs show the color of the active output.
 
-**[Download version 2.7.7 (.tgz)](releases/audio-switcher-2.7.7.tgz?raw=true)**
+**[Download version 2.7.7 (.tgz)](https://github.com/DJaldi/modue-audio-switcher/releases/download/v2.7.7/audio-switcher-2.7.7.tgz)** · [All releases](https://github.com/DJaldi/modue-audio-switcher/releases)
 
 ## Install or update
 

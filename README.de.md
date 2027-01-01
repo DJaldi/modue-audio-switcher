@@ -4,7 +4,7 @@
 
 Wechsle mit einem Tastendruck am Modue Click zwischen Kopfhörern, Lautsprechern und weiteren Audioausgängen. Beide LEDs zeigen in derselben Farbe an, welcher Ausgang aktiv ist.
 
-**[Version 2.7.7 herunterladen (.tgz)](releases/audio-switcher-2.7.7.tgz?raw=true)**
+**[Version 2.7.7 herunterladen (.tgz)](https://github.com/DJaldi/modue-audio-switcher/releases/download/v2.7.7/audio-switcher-2.7.7.tgz)** · [Alle Versionen](https://github.com/DJaldi/modue-audio-switcher/releases)
 
 ## Installation und Updates
 

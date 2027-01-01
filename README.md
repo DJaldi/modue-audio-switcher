@@ -1,31 +1,46 @@
 # Audio-Wechsel for Modue
 
-Switch your default audio output with one press of a Modue Click button. Both LEDs show the same color so you can see which output is active. The plugin interface is in German.
+**English** · [Deutsch](README.de.md)
+
+Switch between headphones, speakers and other audio outputs with one press of a Modue Click button. Both LEDs show the color of the active output.
+
+**[Download version 2.7.4 (.tgz)](releases/audio-wechsel-2.7.4.tgz?raw=true)**
 
 ## Install or update
 
-[Download Audio-Wechsel 2.7.4](releases/audio-wechsel-2.7.4.tgz?raw=true) and keep the file compressed. In Modue, open Settings → Plugins and import the TGZ as a private plugin. For updates, confirm replacement when prompted.
+1. Download the TGZ file linked above and leave it compressed.
+2. In Modue, open **Settings → Plugins** and import the file as a private plugin.
+3. If you’re updating Audio-Wechsel, confirm **Replace** when prompted.
 
-## Configure your button
+## Set up your Click button
 
-1. Assign **Audio-Wechsel mit beiden LEDs** to a Click button.
-2. Open **Drücken** and select your playback devices in the order you want to cycle through them.
-3. Under **LEDs**, choose a color for each output. Press the button to switch and check the colors.
+The plugin labels are in German, even when Modue is set to English.
 
-## Compatibility
+1. Select a Click button and assign **Audio-Wechsel mit beiden LEDs** (audio switching with both LEDs).
+2. Open **Drücken → Audioausgänge bearbeiten** (press action). Select your first two playback devices under **Ausgang 1** and **Ausgang 2**.
+3. To add more devices, choose **＋ Gerät auswählen** in the next free row. You can configure up to 16 outputs. Use **❌ Entfernen** to remove an additional device.
+4. Open **LEDs → Ausgabe • links** or **Ausgabe • rechts**. Choose a color for each numbered output. Changing the color on either side updates both LEDs.
 
-| System | Test status |
+For example, set output 1 to speakers in turquoise and output 2 to headphones in orange. With the speakers active, press once to switch to headphones. Both LEDs turn orange. Press again to return to the speakers and turquoise LEDs.
+
+## How switching works
+
+The button cycles through the available devices in the order you chose, skipping empty slots and duplicates. If the current system output is outside your list, the next press selects the first available device in it.
+
+The default colors are blue for output 1 and green for output 2. Additional outputs start with the LEDs off. Select **❌** in the color palette to turn off the LEDs for that output without removing the device.
+
+## Compatibility and permissions
+
+| Platform | Test results for 2.7.4 |
 | --- | --- |
-| Windows | Switching and both LEDs tested on a physical Click module |
-| Ubuntu | Switching and both LEDs tested in VirtualBox with USB passthrough |
-| macOS | Untested |
+| Windows | Switching and both LEDs verified on a physical Click module |
+| Ubuntu | Switching and both LEDs verified in VirtualBox with USB passthrough |
+| macOS | Untested. This version has no dedicated macOS implementation. |
 
-The plugin requests system control to switch audio devices. On Linux it also uses permission to start external programs. It reads PipeWire devices with /usr/bin/pw-dump and sets the default output with /usr/bin/wpctl. Both tools must be available.
+The plugin uses system control to change the default playback device. On Linux, allow Modue to start external programs so the plugin can read PipeWire devices with `/usr/bin/pw-dump` and switch outputs with `/usr/bin/wpctl`.
 
-## Package contents
+## Troubleshooting
 
-The plugin runs directly from dist/index.js. The manifest is package.json. The TGZ contains these two files under package/. No separate configuration editor is required.
-
-SHA-256 for version 2.7.4
-
-    51414d07a55277ffaa0a6042d1e539f752ff1e13354f33fa2b5fbe345318f621
+- **Nothing changes when you press the button?** Check that two different devices are connected and selected in Modue.
+- **Both LEDs are off?** Check that the active system output is in your list and has a color assigned.
+- **The import reports a duplicate name?** An older manual installation may be registered outside Modue’s private plugin folder. Back up your settings before migrating it. Renaming the TGZ file won’t change the plugin ID.
